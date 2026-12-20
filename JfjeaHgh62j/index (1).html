@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1d18">
+<meta name="robots" content="noindex, nofollow">
+<title>Til Maryna</title>
+<style>
+  :root {
+    --bg: #0e1d18;
+    --text: #f2ebdc;
+    --muted: #a9b5a8;
+    --gold: #d6b36b;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--bg);
+    scroll-snap-type: y mandatory;
+    overscroll-behavior-y: none;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    min-height: 100vh;
+    min-height: 100svh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(env(safe-area-inset-top, 0px) + 2rem) 2rem calc(env(safe-area-inset-bottom, 0px) + 2rem);
+    position: relative;
+  }
+
+  .text {
+    max-width: 30rem;
+    margin: 0 auto;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 1.1s ease;
+  }
+  .page.in .text { opacity: 1; }
+
+  .lead {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.15;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .sub {
+    margin-top: 1.25rem;
+    font-size: clamp(1.1rem, 4.6vw, 1.35rem);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* Første side: liten pil som viser at man kan scrolle */
+  .hint {
+    position: absolute;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 1.75rem);
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg);
+    opacity: 0;
+    animation: hint 2.4s ease-in-out 1.8s infinite;
+  }
+  @keyframes hint {
+    0%, 100% { opacity: 0; transform: translateY(0) rotate(45deg); }
+    50%      { opacity: .9; transform: translateY(8px) rotate(45deg); }
+  }
+
+  /* Siste side: avsløringen */
+  .reveal { align-items: center; text-align: left; }
+  .reveal .gift {
+    width: 100%;
+    max-width: 34rem;
+    margin: 0 auto;
+  }
+  .reveal img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    opacity: 0;
+    filter: blur(14px) brightness(.6);
+    transform: scale(1.03);
+    transition: opacity 2.2s ease .5s, filter 2.6s ease .5s, transform 2.6s ease .5s;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+  .reveal.in img {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  .reveal .greeting {
+    margin-top: 1.75rem;
+    opacity: 0;
+    transition: opacity 1.6s ease 2.4s;
+  }
+  .reveal.in .greeting { opacity: 1; }
+  .reveal .lead { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+  .reveal .sub { color: var(--gold); margin-top: .6rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .text, .reveal img, .reveal .greeting { transition: none; }
+    .reveal img { filter: none; transform: none; }
+    .hint { animation: none; opacity: .8; }
+  }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="text">
+    <h1 class="lead">Hei, Maryna.</h1>
+    <p class="sub">Dette er til deg.</p>
+  </div>
+  <div class="hint" aria-hidden="true"></div>
+</section>
+
+<section class="page">
+  <div class="text">
+    <p class="lead">Dette tenker jeg på hele tiden.</p>
+    <p class="sub">Jeg sier det bare sjeldent høyt.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="text">
+    <p class="lead">Du er intelligent.</p>
+    <p class="sub">Du forstår ting raskt, og du får meg til å tenke.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="text">
+    <p class="lead">Du er ekstremt vakker.</p>
+    <p class="sub">Det er ikke en overdrivelse, bare et faktum.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="text">
+    <p class="lead">Du har en fantastisk personlighet.</p>
+    <p class="sub">Folk blir glade av å være rundt deg.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="text">
+    <p class="lead">Du er omtenksom.</p>
+    <p class="sub">Du legger merke til de små tingene, og det betyr mer enn du tror.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="text">
+    <p class="lead">Og du står på.</p>
+    <p class="sub">Du gir deg ikke, og jeg beundrer det.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="text">
+    <p class="lead">Du fortjener å høre det oftere.</p>
+    <p class="sub">Jeg skal bli bedre på det.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="text">
+    <p class="lead">Og siden det er jul…</p>
+    <p class="sub">Jeg har noe til deg.</p>
+  </div>
+</section>
+
+<section class="page reveal">
+  <div class="gift">
+    <img src="drivhus.jpg" alt="Et drivhus i hagen, med planter og trebord inni" width="1600" height="903">
+    <div class="greeting">
+      <p class="lead">God jul, Maryna 🎄</p>
+      <p class="sub">Et drivhus. Til deg.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  var pages = document.querySelectorAll('.page');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.55 });
+    pages.forEach(function (p) { io.observe(p); });
+  } else {
+    pages.forEach(function (p) { p.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
